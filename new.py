@@ -8,6 +8,8 @@ def clean_text(text):
             cleaned_text += char
     return cleaned_text
 
+inverted_index = {}
+
 search_word = input()
 
 for filename in os.listdir(folder_path):
@@ -16,5 +18,9 @@ for filename in os.listdir(folder_path):
         content = file.read()
         cleaned_content = clean_text(content)
         words = cleaned_content.split()
+        for word in words:
+            if word not in inverted_index:
+                inverted_index[word] = {}
+            inverted_index[word][filename] = True
         if search_word in words:
              print(filename)
