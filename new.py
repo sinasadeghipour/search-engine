@@ -1,11 +1,32 @@
 import os
 
+
 def clean_text(text):
     cleaned_text = ""
     for char in text:
         if char.isalpha() or char.isspace() or char.isalnum():
             cleaned_text += char
     return cleaned_text
+
+
+def validate_input(search_query):
+    seen_words = set()
+    for word in search_query:
+        if not (word.isalpha() or word.isalnum() or (word.startswith('+') and word[1:].isalnum()) or (
+                word.startswith('-') and word[1:].isalnum())):
+            raise ValueError("Invalid Input")
+
+        if word.startswith('+'):
+            word_core = word[1:]
+        elif word.startswith('-'):
+            word_core = word[1:]
+        else:
+            word_core = word
+        if word_core in seen_words:
+            raise ValueError("Logical Error")
+
+        seen_words.add(word_core)
+
 
 inverted_index = {}
 folder_path = r'C:\Users\itssi\OneDrive\Desktop\EnglishData'
@@ -21,6 +42,13 @@ for filename in os.listdir(folder_path):
             inverted_index[word][filename] = True
 
 search_query = input().lower().strip().split()
+
+try:
+    validate_input(search_query)
+except ValueError as e:
+    print(e)
+    exit()
+
 must_have = []
 plus_words = []
 minus_words = []
@@ -63,6 +91,6 @@ if must_have_docs:
         for doc in sorted_docs:
             print(doc)
     else:
-        pass
+        print("No Match Found")
 else:
-    pass
+    print("No Match Found")
