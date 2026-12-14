@@ -34,23 +34,32 @@ Requires **Python 3** (uses only standard library modules: `os`, `json`, `csv`, 
 
 ```bash
 python new.py
+```
 
-    Enter a query in the terminal.
+3. Enter a query in the terminal.
 
-Query Examples
+### Query Examples
 
-Boolean Search (contains data, optionally matches python or java, excludes legacy):
+**Boolean Search** (contains `data`, optionally matches `python` or `java`, excludes `legacy`):
 
+```text
 data +python +java -legacy
+```
 
-Fuzzy Search:
+**Fuzzy Search:**
 
+```text
 advancea algorthm
+```
 
-JSON / CSV File Search:
+**JSON / CSV File Search:**
 
+```text
 advanceb search term
+```
 
-Exact Sentence Search:
+**Exact Sentence Search:**
 
+```text
 advancec inverted index
+```
